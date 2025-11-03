@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<body>
+<h2>Upload Image</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <input type="text" name="title" placeholder="Enter title"><br><br>
+  <input type="file" name="image"><br><br>
+  <button type="submit">Upload</button>
+</form>
+
+<hr>
+{% for x in data %}
+<div style="background:#ccffe6; padding:10px; margin:10px; border-radius:8px;">
+  <img src="{{ x.image.url }}" width="200"><br>
+  <h1>{{ x.title }}</h1>
+</div>
+{% endfor %}
+</body>
+</html>
